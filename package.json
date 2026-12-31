@@ -1,0 +1,24 @@
+{
+  "name": "temple-fair",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev -w backend\" \"npm:dev -w frontend\"",
+    "build": "npm run build -w frontend",
+    "start": "npm run start -w backend",
+    "typecheck": "tsc -p backend && tsc -p frontend",
+    "test": "tsx --test backend/test/*.test.ts frontend/test/*.test.ts",
+    "new-link": "tsx backend/scripts/new-link.ts",
+    "export": "tsx backend/scripts/export.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
+  }
+}

@@ -1,0 +1,5 @@
+node_modules/
+frontend/dist/
+export/
+backend/data/*.json
+!backend/data/demo-*.json
