@@ -29,6 +29,10 @@ envelope → horse → chase → counter → sky → blessing
 | `npm run dev` | พัฒนา เปิด http://localhost:5173/g/demo-talk |
 | `npm run build` แล้ว `npm start` | รันจริงที่พอร์ต 3000 |
 | `npm test` / `npm run typecheck` | ตรวจโค้ด |
+| `npm run e2e` | เล่นจนจบบน iPhone, Samsung, คอม (จำลอง) ราว 12 นาที ภาพอยู่ใน `e2e/shots/` |
+| `npm run e2e -- samsung` | เฉพาะเครื่องที่ชื่อมีคำนั้น (`iphone`, `samsung`, `android`, `pc`) |
+
+ก่อนใช้ `e2e` ครั้งแรกบนคอมเครื่องใหม่: `npx playwright install chromium webkit firefox` (โหลดเบราว์เซอร์ทดสอบหลายร้อย MB)
 | `npm run new-link -- talk` | สร้างลิงก์ใหม่ (`talk`, `family`, `kids`) |
 | `npm run export -- <token>` | สร้าง `export/<token>/` เว็บนิ่งของคนเดียว |
 

@@ -12,12 +12,14 @@
     "start": "npm run start -w backend",
     "typecheck": "tsc -p backend && tsc -p frontend",
     "test": "tsx --test backend/test/*.test.ts frontend/test/*.test.ts",
+    "e2e": "node e2e/run.mjs",
     "new-link": "tsx backend/scripts/new-link.ts",
     "export": "tsx backend/scripts/export.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "concurrently": "^10.1.0",
+    "playwright": "1.61.1",
     "typescript": "^7.1.2"
   },
   "engines": {

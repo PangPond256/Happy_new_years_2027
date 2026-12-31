@@ -1,5 +1,6 @@
 node_modules/
 frontend/dist/
 export/
+e2e/shots/
 backend/data/*.json
 !backend/data/demo-*.json

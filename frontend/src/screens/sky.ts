@@ -27,23 +27,17 @@ export const sky: Screen = ({ gift, root, audio, scope, session, reducedMotion, 
     h('div', 'goodbye', h('code', '', 'old_year_2569: exit(0)'), h('p', '', 'แค่ยังไม่อยากลา ขอบคุณทั้งปีเลยนะ')));
   const dock = h('div', 'sky-dock', controls, open);
 
-  // ลดการเคลื่อนไหว: ไม่จุดพลุ แต่ยังอ่านคำลาและเปิดการ์ดได้
-  if (reducedMotion) {
-    audio.melody(4);
-    root.append(heading, dock);
-    return;
-  }
-
   const trail = h('canvas', 'fireworks');
   const front = h('canvas', 'fireworks');
   const flash = image('glow-flash.webp', 'flash');
   const pad = h('div', 'sky-pad');
   const message = h('p', 'shout');
   message.role = 'status';
-  heading.classList.add('late');
   // ฉากหลังตรงกลางสว่าง หรี่ลงชั่วครู่ให้ชื่อสีทองเด่น
-  const backdrop = gift.finale === 'name' ? [h('div', 'name-backdrop')] : [];
+  const backdrop = gift.finale === 'name' && !reducedMotion ? [h('div', 'name-backdrop')] : [];
   root.append(h('div', 'veil'), ...backdrop, flash, trail, front, pad, heading, message, dock);
+  heading.classList.add('late');
+  flash.hidden = reducedMotion; // แสงวาบทั้งจอไม่เหมาะกับคนที่ลดการเคลื่อนไหว
 
   const fireworks = createFireworks({ trail, front, flash, audio, scope });
   const tapSky = (x?: number, y?: number) => {
@@ -100,6 +94,12 @@ export const sky: Screen = ({ gift, root, audio, scope, session, reducedMotion, 
     named(button('', '✳ แตะ', () => tapSky()), 'พลุดอกไม้'),
     fountain,
     named(button('', '➰ ปัดขึ้น', () => fireworks.talai()), 'ตะไล')));
+
+  // ลดการเคลื่อนไหว: ไม่จุดพลุเอง ให้คนรับเลือกจุด และเปิดการ์ดได้ทันที
+  if (reducedMotion) {
+    audio.melody(4);
+    return;
+  }
 
   scope.timeout(() => {
     audio.melody(4);
