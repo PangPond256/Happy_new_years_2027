@@ -27,5 +27,12 @@ export function createApp(gifts: GiftRepository, webDir: string) {
   });
 
   app.use(express.static(webDir, { index: false }));
+
+  // คนรับต้องไม่เห็นรายละเอียดภายในเครื่อง ส่วนสาเหตุจริงดูจาก log
+  const onError: express.ErrorRequestHandler = (error, _req, res, _next) => {
+    console.error(error);
+    res.status(500).send('เปิดซองไม่ได้ ลองรีเฟรชอีกครั้งนะ');
+  };
+  app.use(onError);
   return app;
 }

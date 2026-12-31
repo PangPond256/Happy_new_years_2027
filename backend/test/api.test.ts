@@ -31,3 +31,17 @@ test('API ตอบ 200 / 404 พร้อม noindex', async () => {
   assert.equal(missing.status, 404);
   assert.match(ok.headers.get('x-robots-tag')!, /noindex/);
 });
+
+test('ไฟล์ข้อมูลเสียต้องไม่เผยรายละเอียดภายใน', async () => {
+  const broken = { find: async () => { throw new Error('secret-path'); } };
+  const server = createApp(broken, '.').listen(0);
+  const { port } = server.address() as { port: number };
+  const log = console.error;
+  console.error = () => {};
+  const response = await fetch(`http://localhost:${port}/g/demo-talk`);
+  const body = await response.text();
+  console.error = log;
+  server.close();
+  assert.equal(response.status, 500);
+  assert.ok(!body.includes('secret-path'));
+});
